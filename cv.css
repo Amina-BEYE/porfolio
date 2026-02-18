@@ -1,0 +1,584 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --my-color-gris: #f3f5f8;
+    --my-color-gris-fonce: #3d535f;
+    --my-color-jaune: #ffe800;
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+    list-style-type: none;
+    text-decoration: none;
+    box-sizing: border-box;
+    font-family: 'poppins', sans-serif;
+}
+
+
+.entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 80px;
+    line-height: 80px;
+    z-index: 111;
+    position: fixed; /* Fixe la navbar en haut */
+    top: 0; /* Positionnée en haut */
+    left: 0; /* Commence à gauche */
+    right: 0; /* Va jusqu'à la droite */
+    background-color: var(--my-color-gris); /* Couleur de fond de la navbar */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0); /* Ombre pour l'effet flottant */
+    padding: 0 20px; /* Un peu d'espace de chaque côté */
+    z-index: 1000; /* Assurez-vous que la navbar reste au-dessus des autres éléments */
+}
+
+/* Optionnel : Ajoutez un padding au début de votre contenu pour éviter que la navbar ne recouvre vos sections */
+.container {
+    padding-top: 80px; /* Ajoute un espace pour compenser la hauteur de la navbar */
+}
+
+
+.logo {
+    font-display: flex;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--my-color-gris-fonce);
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+b {
+    font-size: 50px;
+    color: var(--my-color-jaune);
+}
+
+.logo span {
+    color: var(--my-color-jaune);
+}
+
+.menu {
+    display: flex;
+}
+
+.menu li {
+    margin: 0 15px;
+}
+
+.menu li a {
+    font-size: 18px;
+    color: var(--my-color-gris-fonce);
+    letter-spacing: 3px;
+    text-transform: capitalize;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.reseau a {
+    font-size: 20px;
+    color: var(--my-color-gris-fonce);
+    margin: 25px 10px;
+}
+
+.menu li:hover a,
+.reseau a:hover {
+    color: var(--my-color-jaune);
+}
+
+/* Section Accueil avec forme ronde animée */
+
+.corps {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 50px 10px;
+    position: relative; /* Pour positionner correctement la forme en arrière-plan */
+    overflow: hidden;
+    padding-top: 150px; /* Ajoutez un espace sous la navbar */
+}
+
+
+/* Petit cercle jaune animé au centre */
+.corps::before {
+    content: ''; /* Contenu vide pour créer la forme */
+    position: absolute;
+    top: 50%; /* Positionnée verticalement au centre */
+    left: 50%; /* Positionnée horizontalement au centre */
+    transform: translate(-50%, -50%); /* Centrer la forme parfaitement */
+    width: 80px; /* Taille du cercle augmentée */
+    height: 80px; /* Taille du cercle augmentée */
+    background-color: var(--my-color-jaune); /* Couleur jaune */
+    border-radius: 50%; /* Forme ronde */
+    z-index: -1; /* Placer la forme en arrière-plan */
+    opacity: 0.6; /* Opacité pour un fond léger */
+    animation: moveCircle 5s infinite ease-in-out; /* Animation pour déplacer le cercle */
+}
+
+/* Animation pour déplacer le cercle uniquement au centre */
+@keyframes moveCircle {
+    0% {
+        top: 50%;
+        left: 50%;
+    }
+    25% {
+        top: 45%;
+        left: 55%;
+    }
+    50% {
+        top: 50%;
+        left: 50%;
+    }
+    75% {
+        top: 55%;
+        left: 45%;
+    }
+    100% {
+        top: 50%;
+        left: 50%;
+    }
+}
+
+.boutons {
+    margin-left: 30px;
+    margin-top: 50px;
+    display: flex;
+    gap: 20px; /* Espacement entre les boutons */
+    justify-content: center;
+}
+
+/* Styles des boutons */
+button {
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    font-size: 25px;
+    font-weight: 400;
+    background-color: var(--my-color-gris-fonce);
+    color: #fff;
+    padding: 12px 28px;
+    margin-right: 10px;
+    letter-spacing: 2px;
+    text-transform: capitalize;
+    box-shadow: 0 15px 10px rgb(0, 0, 0, 0.4);
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--my-color-jaune);
+    color: var(--my-color-gris-fonce); /* Changer la couleur du texte lors du survol */
+}
+
+/* Effet au survol du fond jaune */
+.yellow-bg:hover {
+    transform: scale(1.1);
+}
+
+
+/* .Cgauche {
+    float: left;
+    margin-left: 50px;
+} */
+
+.Cgauche {
+    position: relative;
+    padding: 20px;
+    overflow: hidden; /* Cache la partie qui dépasse */
+}
+
+.Cgauche::before {
+    content: "";
+    position: absolute;
+    bottom: -90px; /* Descend encore plus bas */
+    left: -60px; /* Ajustement horizontal */
+    width: 300px; /* Augmente la largeur */
+    height: 300px; /* Augmente la hauteur */
+    background: url('/image/13-removebg-preview.png') no-repeat center/cover;
+    opacity: 0.6; /* Réglez l'opacité pour un effet subtil */
+    z-index: -1; /* Met l'image en arrière-plan */
+}
+
+
+#animatedText {
+    color: var(--my-color-jaune); /* Assure que le texte est bien jaune */
+    font-weight: bold;
+    font-size: 1.5em;
+    /* border-right: 3px solid yellow; Effet curseur */
+    padding-right: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    
+}
+
+
+.Cdroite {
+    float: right;
+}
+
+.textB {
+    display: block;
+    position: relative;
+    font-size: 35px;
+    letter-spacing: 5px;
+    color: var(--my-color-gris-fonce);
+}
+
+.textB::after {
+    position: absolute;
+    content: '';
+    height: 4px;
+    width: 45px;
+    bottom: 10px;
+    background-color: var(--my-color-jaune);
+}
+
+h1 {
+    display: block;
+    font-weight: 900;
+    color: var(--my-color-gris-fonce);
+}
+
+p {
+    display: block;
+    width: 40%;
+    font-size: 1.1em;
+    text-align: justify;
+    color: var(--my-color-gris-fonce);
+}
+
+
+
+.groupImg img {
+    /* Taille de l'image ajustée pour s'assurer qu'elle est proportionnelle */
+    width: 90%;
+    border-radius: 50%; /* Bord arrondi pour une forme circulaire */
+    border: 5px solid var(--my-color-jaune); /* Bordure jaune autour de l'image */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre douce autour de l'image pour un effet de profondeur */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease; /* Transition fluide lors des interactions */
+}
+
+.groupImg img:hover {
+    /* Effet au survol : l'image prend plus de volume et l'ombre devient plus marquée */
+    transform: scale(1.05); /* Agrandissement léger de l'image */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Ombre plus grande et plus marquée */
+    filter: brightness(1.2); /* Augmentation de la luminosité au survol pour un effet lumineux */
+    border: 5px solid var(--my-color-jaune); /* Maintien de la bordure jaune même au survol */
+}
+
+
+/* ----- Section Expérience professionnelle ----- */
+/* .experience {
+    padding: 30px 10%;
+    background-color: var(--my-color-gris);
+}
+
+.experience h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--my-color-gris-fonce);
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    text-transform: uppercase;
+} */
+/* 
+.experience h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--my-color-jaune);
+    margin: 10px auto;
+}
+
+.experience .card {
+    background-color: white;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+    border-left: 4px solid var(--my-color-jaune);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.experience .card-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--my-color-gris-fonce);
+}
+
+.experience .card-subtitle {
+    font-size: 1rem;
+    color: var(--my-color-jaune);
+    font-weight: 600;
+}
+
+.experience .card-text {
+    font-size: 1.1rem;
+    color: var(--my-color-gris-fonce);
+}
+
+.experience .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+} */
+.col-md-6{
+    background-color: white;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s ease-in-out, background-color 0.3s; /* Transition fluide */
+    border-left: 4px solid var(--my-color-jaune); /* Accentuation jaune à gauche de chaque projet */
+
+}
+/* ----- Section Formation ----- */
+/* .formation {
+    padding: 50px 10%;
+    background-color: var(--my-color-gris);
+} 
+
+.formation h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--my-color-gris-fonce);
+    text-align: center;
+    margin-bottom: 30px;
+} */
+.timeline{
+    background-color: white;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s ease-in-out, background-color 0.3s; /* Transition fluide */
+    border-left: 4px solid var(--my-color-jaune); /* Accentuation jaune à gauche de chaque projet */
+}
+
+
+
+/* ----- Section Compétences ----- */
+.competences {
+    padding: 50px 10%;
+    background-color: var(--my-color-gris);
+}
+
+.competences h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--my-color-gris-fonce);
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.competences h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--my-color-jaune);
+    margin: 10px auto;
+}
+
+.competences .skill-box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Ombre douce autour de la section */
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.competences .skill-box:hover {
+    background-color: var(--my-color-jaune);
+    color: white;
+    transform: scale(1.05);
+}
+
+.competences .skill-box h4 {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.competences .skill-box i {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.competences .skill-box:hover i {
+    color: white;
+}
+
+
+
+/* Section Mes Projets */
+.mesprojets {
+    padding: 50px 10%;
+    background-color: var(--my-color-gris);
+    border-radius: 15px; /* Bordure arrondie pour un effet moderne */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Ombre douce autour de la section */
+    margin-bottom: 30px; /* Espacement après la section */
+}
+
+.mesprojets h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--my-color-gris-fonce);
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-transform: uppercase; /* Mettre le titre en majuscules */
+}
+
+
+/* Liste des projets */
+.projets-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.projets-list li {
+    background-color: white;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s ease-in-out, background-color 0.3s; /* Transition fluide */
+    border-left: 4px solid var(--my-color-jaune); /* Accentuation jaune à gauche de chaque projet */
+}
+
+.projets-list p {
+    font-size: 1rem;
+    color: var(--my-color-gris-fonce);
+    text-align: justify;
+}
+
+
+/* Version responsive pour les petits écrans */
+@media (max-width: 768px) {
+    .mesprojets {
+        padding: 30px 5%;
+    }
+
+    .projets-list li {
+        padding: 15px;
+    }
+
+    .mesprojets h2 {
+        font-size: 1.8rem;
+    }
+}
+
+.carto h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--my-color-gris-fonce);
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-transform: uppercase; /* Mettre le titre en majuscules */
+}
+.carto-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    margin: auto;
+    gap: 20px;
+}
+
+.gauche {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.droite {
+    flex: 2;
+    text-align: center;
+}
+
+.carto-container {
+    display: flex;
+    justify-content: space-between;
+    height: 100vh; /* Occupe toute la hauteur de la fenêtre */
+}
+
+.gauche {
+    width: 30%; /* Réduit la largeur de la colonne de gauche pour afficher les cartes */
+    overflow-y: auto; /* Si la liste de cartes devient trop longue, ajouter un défilement vertical */
+}
+
+.droite {
+    width: 70%; /* La partie droite (l'affichage de la carte) occupe plus de place */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.carte-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Garde l'aspect de l'image sans la déformer */
+    border-radius: 8px;
+}
+
+/* Rendre les cartes cliquables plus grandes avec du padding */
+.carte {
+    padding: 10px;
+    margin: 10px 0;
+    background-color: var(--my-color-gris-fonce);
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.carte:hover {
+    background-color:var(--my-color-jaune);
+}
+
+footer {
+    background-color: var(--my-color-gris-fonce);
+    color: white;
+
+    padding: 20px 0;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+footer p {
+    color: white;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+footer .bi {
+    font-size: 24px;
+    margin: 0 15px;
+
+    transition: color 0.3s ease;
+}
+
+footer .bi:hover {
+    color: var(--my-color-jaune); /* Changer la couleur au survol */
+}
+
+footer .social-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+footer .social-links a:hover {
+    color: var(--my-color-jaune); /* Changer la couleur au survol */
+}
